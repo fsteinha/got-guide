@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212">
+  <title>Eiserner Thron – Guide</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="status-bar">
+      <span>Runde: <strong id="round-num">1</strong> / 10</span>
+      <span class="wildling-badge" onclick="openWildlingModal()">🐺 Wildlinge: <strong id="wildling-threat">2</strong> / 12</span>
+    </div>
+    <h1 id="phase-title">1. Westeros-Phase</h1>
+  </header>
+
+  <main id="app-content"></main>
+
+  <div class="quick-tools">
+    <button class="tool-btn" onclick="openCombatModal()">⚔️ Kampfrechner</button>
+    <button class="tool-btn" onclick="openWildlingModal()">🐺 Wildlingsangriff</button>
+  </div>
+
+  <footer>
+    <button id="prev-btn" onclick="prevStep()">Zurück</button>
+    <button id="next-btn" onclick="nextStep()">Weiter</button>
+  </footer>
+
+  <!-- MODAL: Wildlingsangriff -->
+  <div id="wildling-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🐺 Wildlingsangriff (Stärke: <span id="modal-wildling-str">2</span>)</h2>
+        <button class="close-btn" onclick="closeModal('wildling-modal')">✕</button>
+      </div>
+      <p class="hint">1. Alle Spieler bieten geheim Machtmarker.<br>2. Gesamtsumme mit Stärke vergleichen & Karte wählen:</p>
+      
+      <select id="wildling-card-select" onchange="renderWildlingResult()">
+        <option value="">-- Gezogene Wildlingskarte wählen --</option>
+      </select>
+
+      <div id="wildling-outcome-box" class="hidden">
+        <div id="wildling-card-preview"></div>
+        <div class="outcome-card loss">
+          <strong>❌ Wildlinge siegen (Gebot &lt; Stärke)</strong>
+          <p id="wildling-win-text"></p>
+          <button onclick="resolveWildlingTrack('loss')">Marker 2 Felder zurücksetzen</button>
+        </div>
+        <div class="outcome-card win">
+          <strong>✅ Nachtwache siegt (Gebot ≥ Stärke)</strong>
+          <p id="watch-win-text"></p>
+          <button onclick="resolveWildlingTrack('win')">Marker auf 0 setzen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Kampfrechner mit Hauskarten -->
+  <div id="combat-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚔️ Kampfrechner</h2>
+        <button class="close-btn" onclick="closeModal('combat-modal')">✕</button>
+      </div>
+      <div class="combat-grid">
+        <!-- Angreifer -->
+        <div class="combat-side">
+          <h3>Angreifer</h3>
+          <select id="atk-house" onchange="updateHouseCards('atk')">
+            <option value="">-- Haus wählen --</option>
+            <option value="stark">Stark</option>
+            <option value="lannister">Lannister</option>
+            <option value="baratheon">Baratheon</option>
+            <option value="greyjoy">Greyjoy</option>
+            <option value="tyrell">Tyrell</option>
+            <option value="martell">Martell</option>
+          </select>
+          <select id="atk-house-card" onchange="selectHouseCard('atk')">
+            <option value="">-- Hauskarte --</option>
+          </select>
+          <div id="atk-card-info" class="hc-preview hidden"></div>
+
+          <label>Fußsoldaten (1): <input type="number" id="atk-foot" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Ritter (2): <input type="number" id="atk-knight" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Schiffe (1): <input type="number" id="atk-ship" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Belagerung (4): <input type="number" id="atk-siege" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Marsch (-1/0/+1): <input type="number" id="atk-order" value="0" min="-1" max="1" oninput="calcCombat()"></label>
+          <label>Unterstützung: <input type="number" id="atk-supp" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Karten-Stärke: <input type="number" id="atk-card" value="0" min="0" max="5" oninput="calcCombat()"></label>
+          <label><input type="checkbox" id="atk-blade" onchange="calcCombat()"> Valyr. Stahl (+1)</label>
+          <div class="total-score">Gesamt: <strong id="atk-total">0</strong></div>
+        </div>
+
+        <!-- Verteidiger -->
+        <div class="combat-side">
+          <h3>Verteidiger</h3>
+          <select id="def-house" onchange="updateHouseCards('def')">
+            <option value="">-- Haus wählen --</option>
+            <option value="stark">Stark</option>
+            <option value="lannister">Lannister</option>
+            <option value="baratheon">Baratheon</option>
+            <option value="greyjoy">Greyjoy</option>
+            <option value="tyrell">Tyrell</option>
+            <option value="martell">Martell</option>
+          </select>
+          <select id="def-house-card" onchange="selectHouseCard('def')">
+            <option value="">-- Hauskarte --</option>
+          </select>
+          <div id="def-card-info" class="hc-preview hidden"></div>
+
+          <label>Fußsoldaten (1): <input type="number" id="def-foot" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Ritter (2): <input type="number" id="def-knight" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Schiffe (1): <input type="number" id="def-ship" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Garnison: <input type="number" id="def-garrison" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Verteidigung (+1/+2): <input type="number" id="def-order" value="0" min="0" max="2" oninput="calcCombat()"></label>
+          <label>Unterstützung: <input type="number" id="def-supp" value="0" min="0" oninput="calcCombat()"></label>
+          <label>Karten-Stärke: <input type="number" id="def-card" value="0" min="0" max="5" oninput="calcCombat()"></label>
+          <label><input type="checkbox" id="def-blade" onchange="calcCombat()"> Valyr. Stahl (+1)</label>
+          <div class="total-score">Gesamt: <strong id="def-total">0</strong></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:8px;">*Belagerungsmaschinen zählen nur beim Angriff auf Burgen/Festungen. Bei Gleichstand entscheidet die Lehen-Leiste.</p>
+      <button class="reset-btn" onclick="resetCombat()">Kampf zurücksetzen</button>
+    </div>
+  </div>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
