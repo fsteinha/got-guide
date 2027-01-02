@@ -78,3 +78,65 @@ const HOUSE_CARDS = {
     ]
   }
 };
+
+// ========================================================================
+// WESTEROS-KARTEN (3 Stapel à 10 Karten = 30 Karten)
+// Hinweis: Die exakten Kartentexte, Wildlingsymbole und die Stapelung
+// (Stapel I/II/III) stehen nicht im Regeltext, sondern im Kartenmaterial.
+// Die folgenden Einträge sind PLATZHALTER – Texte/Symbole nachträglich eintragen.
+// ========================================================================
+const WESTEROS_DECKS = {
+  1: [
+    { id: "versorgung", name: "Versorgung", wildling: 0, text: "Versorgungsleiste aktualisieren. Armeen entsprechend anpassen." },
+    { id: "rekrutierung", name: "Rekrutierung", wildling: 0, text: "Neue Einheiten an Burgen und Festungen rekutieren." },
+    { id: "machtspiel", name: "Machtspiel", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "koenig_jenseits_mauer", name: "König jenseits des Mauers", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "wildlinge_greifen_an", name: "Wildlinge greifen an", wildling: 0, text: "PLATZHALTER – Kartentext eintragen (löst Wildlingsangriff aus)." },
+    { id: "placeholder_westeros_1_6", name: "Stapel 1 – Karte 6 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_1_7", name: "Stapel 1 – Karte 7 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_1_8", name: "Stapel 1 – Karte 8 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_1_9", name: "Stapel 1 – Karte 9 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_1_10", name: "Stapel 1 – Karte 10 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." }
+  ],
+  2: [
+    { id: "dem_schwert_uebergeben", name: "Dem Schwert übergeben", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "fest_kraehen", name: "Fest des Krähen", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "gestaltwandler", name: "Gestaltwandler", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "horde_faellt_ein", name: "Horde fällt ein", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "kampf_koenige", name: "Kampf der Könige", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_2_6", name: "Stapel 2 – Karte 6 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_2_7", name: "Stapel 2 – Karte 7 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_2_8", name: "Stapel 2 – Karte 8 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_2_9", name: "Stapel 2 – Karte 9 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_2_10", name: "Stapel 2 – Karte 10 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." }
+  ],
+  3: [
+    { id: "kraehentoeter", name: "Krähentöter", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "letzte_tage_1", name: "Die letzten Tage", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "meer_stuerme", name: "Meer der Stürme", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "netz_luegen", name: "Netz der Lügen", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "praeventivschlag", name: "Präventivschlag", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "regen_herbst", name: "Regen Herbst", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "rasselhemds_raeuber", name: "Rasselhemds Räuber", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "sammlung_milchwasser", name: "Sammlung Milchwasser", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "stille_an_der_mauer", name: "Stille an der Mauer", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." },
+    { id: "placeholder_westeros_3_10", name: "Stapel 3 – Karte 10 (Platzhalter)", wildling: 0, text: "PLATZHALTER – Kartentext eintragen." }
+  ]
+};
+
+// ========================================================================
+// WILDLINGSKARTEN (9 Karten)
+// Hinweis: Exakte Kartennamen/-texte, Belohnungen und Strafen stehen nicht
+// im Regeltext, sondern im Kartenmaterial. PLATZHALTER – nachträglich eintragen.
+// ========================================================================
+const WILDLING_CARDS = [
+  { id: "wildling_1", name: "Wildlingskarte 1 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_2", name: "Wildlingskarte 2 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_3", name: "Wildlingskarte 3 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_4", name: "Wildlingskarte 4 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_5", name: "Wildlingskarte 5 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_6", name: "Wildlingskarte 6 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_7", name: "Wildlingskarte 7 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_8", name: "Wildlingskarte 8 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." },
+  { id: "wildling_9", name: "Wildlingskarte 9 (Platzhalter)", wildlingWin: "PLATZHALTER – Belohnung/Effekt bei Wildling-Sieg eintragen.", watchWin: "PLATZHALTER – Belohnung/Effekt bei Nachtwache-Sieg eintragen." }
+];
