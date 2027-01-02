@@ -89,11 +89,11 @@ function render() {
 
 function selectCard(deck, cardId) {
   const prevCard = state.drawnCards[deck];
-  if (prevCard && prevCard.wildling) state.wildlings = Math.max(0, state.wildlings - 2);
+  if (prevCard && prevCard.wildling) state.wildlings = Math.max(0, state.wildlings - prevCard.wildling);
 
   const newCard = WESTEROS_DECKS[deck].find(c => c.id === cardId);
   state.drawnCards[deck] = newCard;
-  if (newCard.wildling) state.wildlings = Math.min(12, state.wildlings + 2);
+  if (newCard.wildling) state.wildlings = Math.min(12, state.wildlings + newCard.wildling);
 
   render();
 }
@@ -140,9 +140,11 @@ function renderWildlingResult() {
 
 function resolveWildlingTrack(outcome) {
   if (outcome === "win") {
+    // Nachtwache siegt -> Wildlingmarker auf 0
     state.wildlings = 0;
   } else {
-    state.wildlings = Math.max(0, state.wildlings - 4);
+    // Wildlinge siegen -> Wildlingmarker 2 Felder zurück (mindestens 0)
+    state.wildlings = Math.max(0, state.wildlings - 2);
   }
   document.getElementById("wildling-card-select").value = "";
   document.getElementById("wildling-outcome-box").classList.add("hidden");
