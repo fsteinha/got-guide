@@ -4,6 +4,8 @@ Ein mobiler Runden- und Hilfsguide für das Brettspiel **Der Eiserne Thron: Das 
 
 Die Anwendung führt durch die zehn Spielrunden, zeigt die jeweiligen Phasen und bietet zwei zusätzliche Helfer für Wildlingsangriffe und Gefechte. Sie ist als reine statische Webanwendung umgesetzt und kann als Progressive Web App installiert werden.
 
+Vorlage ist die Anleitung https://www.brettspiele-report.de/images/d/der-eiserne-thron/Spielanleitung-Der-Eiserne-Thron.pdf
+
 ## Funktionen
 
 - Rundenfortschritt von 1 bis 10

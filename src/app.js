@@ -1,13 +1,15 @@
 let state = {
   round: 1,
-  wildlings: 2,
+  wildlings: 2,          // Wildlingmarker (Startstellung laut Anleitung: Feld 2)
+  wildlingApplied: 0,    // in dieser Runde bereits vorgerückte Felder (zum Undo)
   stepIndex: 0,
   drawnCards: { 1: null, 2: null, 3: null }
 };
 
 const STEPS = [
-  { phase: "1. Westeros-Phase", title: "Karten ziehen & aufdecken", type: "westeros_draw" },
-  { phase: "1. Westeros-Phase", title: "Wildlinge & Karteneffekte", type: "westeros_resolve" },
+  { phase: "1. Westeros-Phase", title: "Karten ziehen", type: "westeros_draw" },
+  { phase: "1. Westeros-Phase", title: "Wildlingmarker vorrücken", type: "westeros_wildling" },
+  { phase: "1. Westeros-Phase", title: "Karten ausführen (I → II → III)", type: "westeros_resolve" },
   { phase: "2. Planungsphase", title: "Befehle verdeckt legen", type: "info", desc: "Alle Spieler legen gleichzeitig verdeckte Befehlsmarker auf Gebiete mit eigenen Einheiten. Danach alle Marker gemeinsam aufdecken." },
   { phase: "2. Planungsphase", title: "Botenrabe einsetzen", type: "info", desc: "Der Inhaber des Botenraben darf jetzt einen eigenen Befehlsmarker austauschen ODER sich die oberste Wildlingskarte ansehen." },
   { phase: "3. Aktionsphase", title: "1. Überfallbefehle", type: "info", desc: "Reihum (nach Eisernem Thron) je 1 Überfallbefehl ausführen. Entfernt benachbarte Unterstützungs-, Machtzuwachs- oder Überfallbefehle (Spezial-Überfall entfernt auch Verteidigung)." },
@@ -39,6 +41,40 @@ function getCardVisual(card, isLarge = false) {
   `;
 }
 
+// Gruppiert Karten eines Stapels anhand von Name + Text (zwingende Darstellung:
+// identische Karten werden als eine Auswahl dargestellt, z. B. Rekrutierung x3).
+function groupedDeck(deck) {
+  const groups = new Map();
+  for (const c of WESTEROS_DECKS[deck]) {
+    const key = `${c.name}|${c.text}`;
+    if (!groups.has(key)) groups.set(key, { card: c, count: 0 });
+    groups.get(key).count++;
+  }
+  return [...groups.values()];
+}
+
+function drawGroupKey(deck) {
+  const drawn = state.drawnCards[deck];
+  if (!drawn) return null;
+  return `${drawn.name}|${drawn.text}`;
+}
+
+function drawnWildlingSymbols() {
+  return [1, 2, 3].reduce((sum, deck) => {
+    const c = state.drawnCards[deck];
+    return sum + (c ? (c.wildling || 0) : 0);
+  }, 0);
+}
+
+function applyWildlingAdvance() {
+  const total = drawnWildlingSymbols();
+  const headroom = 12 - state.wildlings; // wie viele Felder noch frei
+  const applied = Math.min(headroom, Math.max(0, total));
+  state.wildlings += applied;
+  state.wildlingApplied = applied;
+  return applied;
+}
+
 function render() {
   document.getElementById("round-num").textContent = state.round;
   document.getElementById("wildling-threat").textContent = state.wildlings;
@@ -46,39 +82,59 @@ function render() {
   const current = STEPS[state.stepIndex];
   document.getElementById("phase-title").textContent = `${current.phase}: ${current.title}`;
   const container = document.getElementById("app-content");
+  const round1Skip = state.round === 1;
 
   if (current.type === "westeros_draw") {
-    if (state.round === 1) {
+    if (round1Skip) {
       container.innerHTML = `<div class="info-box"><strong>Runde 1 Sonderregel:</strong><p>In der ersten Runde wird die Westeros-Phase komplett übersprungen. Klicke direkt auf „Weiter“ zur Planungsphase.</p></div>`;
       return;
     }
-    container.innerHTML = [1, 2, 3].map(deck => `
+    container.innerHTML = [1, 2, 3].map(deck => {
+      const drawnKey = drawGroupKey(deck);
+      const drawn = state.drawnCards[deck];
+      return `
       <div class="deck-section">
-        <h3>Stapel ${deck}: ${state.drawnCards[deck] ? state.drawnCards[deck].name : "Karte antippen"}</h3>
+        <h3>Stapel ${deck}: ${drawn ? drawn.name : "Karte antippen"}</h3>
         <div class="card-grid">
-          ${WESTEROS_DECKS[deck].map(card => `
-            <button class="card-btn ${state.drawnCards[deck]?.id === card.id ? 'selected' : ''}" 
-                    onclick="selectCard(${deck}, '${card.id}')">
-              ${getCardVisual(card)}
-              <span>${card.name} ${card.wildling ? '🐺' : ''}</span>
+          ${groupedDeck(deck).map(group => `
+            <button class="card-btn ${drawnKey === `${group.card.name}|${group.card.text}` ? 'selected' : ''}"
+                    onclick="selectCard(${deck}, '${group.card.id}')">
+              ${group.count > 1 ? `<span class="count-badge">×${group.count}</span>` : ''}
+              ${getCardVisual(group.card)}
+              <span>${group.card.name}${group.card.wildling ? ' 🐺'.repeat(group.card.wildling) : ''}</span>
             </button>
           `).join("")}
         </div>
       </div>
-    `).join("");
+    `}).join("") + `<div class="info-box"><p>Alle drei Stapel wählen (doppelte Karten gruppiert), dann „Weiter“ für den Wildlingmarker.</p></div>`;
+  } else if (current.type === "westeros_wildling") {
+    if (round1Skip) {
+      container.innerHTML = `<div class="info-box"><p>Westeros-Phase wird in Runde 1 übersprungen.</p></div>`;
+      return;
+    }
+    const total = drawnWildlingSymbols();
+    const newMarker = state.wildlings;
+    const attackAt12 = newMarker >= 12;
+    container.innerHTML = `
+      <div class="info-box">
+        <p><strong>Wildlingsymbol-Summe über die 3 aufgedeckten Karten:</strong> ${total}</p>
+        <p><strong>Wildlingmarker:</strong> ${Math.max(0, newMarker - state.wildlingApplied)} → ${newMarker}</p>
+        ${attackAt12 ? `<div class="alert-box">⚠️ <strong>Wildlingmarker erreicht Feld 12!</strong> Wildlinge greifen sofort an — vor Ausführung der Karten. <br><button onclick="openWildlingModal()">Jetzt Wildlingsangriff öffnen</button></div>` : ""}
+      </div>
+    `;
   } else if (current.type === "westeros_resolve") {
-    if (state.round === 1) {
+    if (round1Skip) {
       container.innerHTML = `<div class="info-box"><p>Weiter zur Planungsphase.</p></div>`;
       return;
     }
     let html = "";
     if (state.wildlings >= 12) {
-      html += `<div class="alert-box">⚠️ <strong>Wildlingsbedrohung bei 12!</strong> Sofort Wildlingsangriff abhandeln, bevor die Karten ausgeführt werden. <br><button onclick="openWildlingModal()">Jetzt Wildlingsangriff öffnen</button></div>`;
+      html += `<div class="alert-box">⚠️ <strong>Wildlingsbedrohung bei 12!</strong> Sofort Wildlingsangriff abhandeln (überschüssige Wildlingsymbole ignoriert). <br><button onclick="openWildlingModal()">Jetzt Wildlingsangriff öffnen</button></div>`;
     }
     html += [1, 2, 3].map(deck => {
       const c = state.drawnCards[deck];
       if (!c) return `<div class="effect-box">Stapel ${deck}: Keine Karte gewählt.</div>`;
-      const actionBtn = c.id === "wildlinge_greifen_an" ? `<br><button onclick="openWildlingModal()">Wildlingsangriff starten</button>` : "";
+      const actionBtn = c.triggersWildlingAttack ? `<br><button onclick="openWildlingModal()">Wildlingsangriff starten</button>` : "";
       return `<div class="effect-box"><strong>Stapel ${deck} – ${c.name}:</strong><p>${c.text}</p>${actionBtn}</div>`;
     }).join("");
     container.innerHTML = html;
@@ -88,34 +144,62 @@ function render() {
 }
 
 function selectCard(deck, cardId) {
-  const prevCard = state.drawnCards[deck];
-  if (prevCard && prevCard.wildling) state.wildlings = Math.max(0, state.wildlings - 2);
-
-  const newCard = WESTEROS_DECKS[deck].find(c => c.id === cardId);
-  state.drawnCards[deck] = newCard;
-  if (newCard.wildling) state.wildlings = Math.min(12, state.wildlings + 2);
-
+  if (state.round === 1) return;
+  // Bei Kartenänderung: bereits angewandten Wildling-Advance zurücksetzen und
+  // auswählen neu berechnen (Marker bleibt so lange rückführbar)
+  state.wildlings = Math.max(0, state.wildlings - state.wildlingApplied);
+  state.wildlingApplied = 0;
+  state.drawnCards[deck] = WESTEROS_DECKS[deck].find(c => c.id === cardId);
   render();
 }
 
 function nextStep() {
+  const current = STEPS[state.stepIndex];
+  // Runde 1: Westeros-Phase komplett überspringen, direkt zur Planungsphase
+  if (current.type === "westeros_draw" && state.round === 1) {
+    state.stepIndex = 3;
+    render();
+    return;
+  }
+  if (current.type === "westeros_draw" && state.round > 1) {
+    const missing = [1, 2, 3].filter(d => !state.drawnCards[d]);
+    if (missing.length) {
+      alert(`Bitte eine Karte pro Stapel wählen (fehlende stapel: ${missing.join(", ")}).`);
+      return;
+    }
+    applyWildlingAdvance();
+  }
   if (state.stepIndex < STEPS.length - 1) {
     state.stepIndex++;
   } else if (state.round < 10) {
     state.round++;
     state.stepIndex = 0;
     state.drawnCards = { 1: null, 2: null, 3: null };
+    state.wildlingApplied = 0;
   } else {
     alert("Spielende nach Runde 10! Der Spieler mit den meisten Burgen und Festungen gewinnt.");
+    return;
   }
   render();
 }
 
 function prevStep() {
-  if (state.stepIndex > 0) {
-    state.stepIndex--;
+  if (state.stepIndex === 0) return;
+  const current = STEPS[state.stepIndex];
+  if (current.type === "info" && state.stepIndex === 3 && state.round === 1) {
+    state.stepIndex = 0;
     render();
+    return;
   }
+  if (current.type === "westeros_wildling" || current.type === "westeros_resolve") {
+    // Advance zurücknehmen (wenn noch nicht durch den Wildling-Modal bestätigt)
+    if (state.wildlingApplied > 0) {
+      state.wildlings = Math.max(0, state.wildlings - state.wildlingApplied);
+      state.wildlingApplied = 0;
+    }
+  }
+  state.stepIndex--;
+  render();
 }
 
 // Wildling-Logik
@@ -140,10 +224,14 @@ function renderWildlingResult() {
 
 function resolveWildlingTrack(outcome) {
   if (outcome === "win") {
+    // Nachtwache siegt -> Wildlingmarker auf 0
     state.wildlings = 0;
   } else {
-    state.wildlings = Math.max(0, state.wildlings - 4);
+    // Wildlinge siegen -> Wildlingmarker 2 Felder zurück (mindestens 0)
+    state.wildlings = Math.max(0, state.wildlings - 2);
   }
+  // Advance ist nun durch den Angriff verbraucht – Undo-Schutz
+  state.wildlingApplied = 0;
   document.getElementById("wildling-card-select").value = "";
   document.getElementById("wildling-outcome-box").classList.add("hidden");
   closeModal("wildling-modal");
@@ -159,7 +247,7 @@ function updateHouseCards(side) {
   const houseKey = document.getElementById(`${side}-house`).value;
   const cardSelect = document.getElementById(`${side}-house-card`);
   const infoBox = document.getElementById(`${side}-card-info`);
-  
+
   cardSelect.innerHTML = `<option value="">-- Hauskarte --</option>`;
   infoBox.classList.add("hidden");
   document.getElementById(`${side}-card`).value = 0;
