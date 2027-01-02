@@ -41,6 +41,24 @@ function getCardVisual(card, isLarge = false) {
   `;
 }
 
+// Gruppiert Karten eines Stapels anhand von Name + Text (zwingende Darstellung:
+// identische Karten werden als eine Auswahl dargestellt, z. B. Rekrutierung x3).
+function groupedDeck(deck) {
+  const groups = new Map();
+  for (const c of WESTEROS_DECKS[deck]) {
+    const key = `${c.name}|${c.text}`;
+    if (!groups.has(key)) groups.set(key, { card: c, count: 0 });
+    groups.get(key).count++;
+  }
+  return [...groups.values()];
+}
+
+function drawGroupKey(deck) {
+  const drawn = state.drawnCards[deck];
+  if (!drawn) return null;
+  return `${drawn.name}|${drawn.text}`;
+}
+
 function drawnWildlingSymbols() {
   return [1, 2, 3].reduce((sum, deck) => {
     const c = state.drawnCards[deck];
@@ -71,20 +89,24 @@ function render() {
       container.innerHTML = `<div class="info-box"><strong>Runde 1 Sonderregel:</strong><p>In der ersten Runde wird die Westeros-Phase komplett übersprungen. Klicke direkt auf „Weiter“ zur Planungsphase.</p></div>`;
       return;
     }
-    container.innerHTML = [1, 2, 3].map(deck => `
+    container.innerHTML = [1, 2, 3].map(deck => {
+      const drawnKey = drawGroupKey(deck);
+      const drawn = state.drawnCards[deck];
+      return `
       <div class="deck-section">
-        <h3>Stapel ${deck}: ${state.drawnCards[deck] ? state.drawnCards[deck].name : "Karte antippen"}</h3>
+        <h3>Stapel ${deck}: ${drawn ? drawn.name : "Karte antippen"}</h3>
         <div class="card-grid">
-          ${WESTEROS_DECKS[deck].map(card => `
-            <button class="card-btn ${state.drawnCards[deck]?.id === card.id ? 'selected' : ''}"
-                    onclick="selectCard(${deck}, '${card.id}')">
-              ${getCardVisual(card)}
-              <span>${card.name}${card.wildling ? ' 🐺'.repeat(card.wildling) : ''}</span>
+          ${groupedDeck(deck).map(group => `
+            <button class="card-btn ${drawnKey === `${group.card.name}|${group.card.text}` ? 'selected' : ''}"
+                    onclick="selectCard(${deck}, '${group.card.id}')">
+              ${group.count > 1 ? `<span class="count-badge">×${group.count}</span>` : ''}
+              ${getCardVisual(group.card)}
+              <span>${group.card.name}${group.card.wildling ? ' 🐺'.repeat(group.card.wildling) : ''}</span>
             </button>
           `).join("")}
         </div>
       </div>
-    `).join("") + `<div class="info-box"><p>Rundenmarker auf Runde ${state.round} vorrücken. Alle drei Stapel abdecken, dann „Weiter“ für den Wildlingmarker.</p></div>`;
+    `}).join("") + `<div class="info-box"><p>Alle drei Stapel wählen (doppelte Karten gruppiert), dann „Weiter“ für den Wildlingmarker.</p></div>`;
   } else if (current.type === "westeros_wildling") {
     if (round1Skip) {
       container.innerHTML = `<div class="info-box"><p>Westeros-Phase wird in Runde 1 übersprungen.</p></div>`;
