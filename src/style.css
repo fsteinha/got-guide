@@ -2,7 +2,7 @@
 body { font-family: system-ui, sans-serif; background: #121212; color: #e0e0e0; margin: 0; padding: 14px; display: flex; flex-direction: column; min-height: 100dvh; }
 header { border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 14px; }
 .status-bar { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; color: #d4af37; }
-.wildling-badge { background: #262012; padding: 4px 10px; border-radius: 6px; border: 1px solid #d4af37; cursor: pointer; }
+.wildling-badge { background: #262012; padding: 4px 10px; border-radius: 6px; border: 1px solid #d4af37; }
 h1 { font-size: 1.25rem; margin: 8px 0 0; }
 h3 { font-size: 1rem; margin: 10px 0 6px; color: #bbb; }
 main { flex: 1; overflow-y: auto; }
@@ -57,3 +57,30 @@ select { width: 100%; padding: 10px; background: #262626; color: #fff; border: 1
 .hc-preview p { margin: 0; color: #ddd; }
 .total-score { text-align: center; font-size: 1.15rem; margin-top: 10px; padding-top: 6px; border-top: 1px solid #444; color: #d4af37; }
 .reset-btn { width: 100%; padding: 10px; background: #333; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+
+/* Spielaufbau */
+.player-picker { display: flex; gap: 8px; margin: 10px 0; }
+.player-picker button { flex: 1; padding: 14px 8px; font-size: 1.05rem; font-weight: bold; border: 2px solid #444; border-radius: 8px; background: #1e1e1e; color: #fff; cursor: pointer; }
+.player-picker button.active { border-color: #d4af37; background: #2c2511; color: #d4af37; }
+.setup-list { margin: 0; padding: 0; list-style: none; }
+.setup-step { background: #1e1e1e; border: 1px solid #333; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.setup-step .step-num { display: inline-block; min-width: 26px; background: #2c2511; color: #d4af37; border-radius: 6px; padding: 2px 6px; font-weight: bold; margin-right: 8px; }
+.setup-step.player-specific { border-color: #d4af37; background: #231f14; }
+.setup-note { font-size: 0.78rem; color: #bbb; margin: 6px 0 0; line-height: 1.45; }
+.start-btn { width: 100%; padding: 16px; font-size: 1.05rem; font-weight: bold; background: #d4af37; color: #121212; border: none; border-radius: 10px; cursor: pointer; margin-top: 10px; }
+
+/* Wildling-Karteauswahl (Modal) */
+.wildling-grid { max-width: 100%; }
+.wildling-grid .card-btn { padding: 6px 6px 8px; }
+.wildling-grid .card-img { height: 72px; }
+
+/* Wildling-Siegtexte im Modal */
+.outcome-sub { background: rgba(0,0,0,0.25); padding: 8px 10px; border-radius: 6px; margin: 8px 0; font-size: 0.85rem; line-height: 1.5; white-space: pre-line; }
+.outcome-sub b { color: #f5d76a; display: block; margin-bottom: 3px; }
+#watch-win-text { white-space: pre-line; line-height: 1.5; }
+
+/* Mittlere Bereich: zentriert + max-Breite */
+main { display: flex; flex-direction: column; align-items: center; }
+main > * { width: 100%; max-width: 640px; margin: 0; flex-shrink: 0; }
+main > *:first-child { margin-top: auto; }
+main > *:last-child { margin-bottom: auto; }

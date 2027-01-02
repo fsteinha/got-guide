@@ -3,8 +3,12 @@ let state = {
   wildlings: 2,          // Wildlingmarker (Startstellung laut Anleitung: Feld 2)
   wildlingApplied: 0,    // in dieser Runde bereits vorgerückte Felder (zum Undo)
   stepIndex: 0,
-  drawnCards: { 1: null, 2: null, 3: null }
+  drawnCards: { 1: null, 2: null, 3: null },
+  setupDone: false,     // Spielaufbau abgeschlossen
+  players: 4            // Spieleranzahl (3-6)
 };
+
+const WILDLING_ICON = "🦣";
 
 const STEPS = [
   { phase: "1. Westeros-Phase", title: "Karten ziehen", type: "westeros_draw" },
@@ -18,13 +22,13 @@ const STEPS = [
 ];
 
 function init() {
-  const select = document.getElementById("wildling-card-select");
-  WILDLING_CARDS.forEach(c => {
-    const opt = document.createElement("option");
-    opt.value = c.id;
-    opt.textContent = c.name;
-    select.appendChild(opt);
-  });
+  const grid = document.getElementById("wildling-card-grid");
+  grid.innerHTML = WILDLING_CARDS.map(c => `
+    <button class="card-btn" id="wcard-${c.id}" onclick="selectWildlingCard('${c.id}')">
+      ${getCardVisual(c)}
+      <span>${c.name}</span>
+    </button>
+  `).join("");
   render();
 }
 
@@ -36,9 +40,92 @@ function getCardVisual(card, isLarge = false) {
 
   return `
     <img src="${repoPath}" alt="${card.name}" class="${imgClass}"
+         onload="this.style.display=''; this.nextElementSibling.style.display='none';"
          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
     <div class="card-icon" style="display:none;">${fallbackIcon}</div>
   `;
+}
+
+
+// --- Spielaufbau (Spieleranzahl 3-6) ---
+const SETUP_INFO = {
+  3: {
+    households: "Stark, Lannister, Baratheon (nicht wählbar: Martell, Tyrell, Greyjoy)",
+    neutrals: "Alle 14 Marker der Neutralen Streitmächte mit der Seite „3“ nach oben auslegen.",
+    throne: "Ja – über die ersten 4 Positionen der Königshof-Leiste.",
+    note: "Lücken auf den Einflussleisten nach Marktauslegung schließen (Marker nach Position 1 verschieben)."
+  },
+  4: {
+    households: "Stark, Lannister, Greyjoy, Baratheon (nicht wählbar: Martell, Tyrell)",
+    neutrals: "Alle Marker mit der Seite „4“, „4-5“ und „4-6“ nach oben auslegen.",
+    throne: "Ja – über die ersten 4 Positionen der Königshof-Leiste.",
+    note: "Lücken auf den Einflussleisten nach Marktauslegung schließen."
+  },
+  5: {
+    households: "Stark, Lannister, Greyjoy, Tyrell, Baratheon (nicht wählbar: Martell)",
+    neutrals: "Alle Marker mit der Seite „4-5“ und „4-6“ nach oben auslegen.",
+    throne: "Nein – nicht verwendet.",
+    note: "Lücken auf den Einflussleisten nach Marktauslegung schließen."
+  },
+  6: {
+    households: "Alle 6 Häuser wählbar (Stark, Lannister, Greyjoy, Tyrell, Baratheon, Martell)",
+    neutrals: "Alle Marker mit der Seite „4-6“ nach oben auslegen.",
+    throne: "Nein – nicht verwendet.",
+    note: "Alle Häuser wählbar; keine Einfluss-Leisten-Lücke zu schließen."
+  }
+};
+
+function setupStepsHtml() {
+  const info = SETUP_INFO[state.players];
+  const steps = [
+    ["Spielplan ausbreiten", ""],
+    ["Wildlingkartenstapel & Wildlingmarker vorbereiten", "Wildlingkarten mischen und als verdeckten Stapel bereitlegen. Wildlingmarker auf Feld 2 der Wildlingleiste legen."],
+    ["Westeroskartenstapel vorbereiten", "Westeroskarten nach ihren römischen Zahlen (I, II und III) trennen. Jeden Stapel einzeln mischen und verdeckt bereitlegen."],
+    ["Neutrale Streitmächte auslegen", info.neutrals],
+    ["Rundenmarker platzieren", "Rundenmarker auf die 1 der Rundenleiste legen."],
+    ["Häuser zuteilen", "Jeder Spieler wählt sein Haus (oder zieht es zu): " + info.households + "."],
+    ["Startmaterial nehmen", "1 Sichtschirm, 7 Hauskarten, 15 Befehlsmarker, 1 Versorgungsmarker, 3 Einflussmarker, 1 Siegpunktmarker, 1 Garnison und alle Kunststoffeinheiten seiner Farbe (Machtmarker werden noch nicht ausgeteilt)."],
+    ["Einfluss-, Siegpunkt- & Versorgungsmarker auslegen", "Marker laut Sichtschirm auf die entsprechenden Leisten legen. Mehrere Marker dürfen auf derselben Position liegen." + (state.players < 6 ? " Lücken auf den Einflussleisten schließen (Marker nach Position 1 verschieben)." : "")],
+    ["Einheiten aufstellen", "Spieler stellen laut Sichtschirm Einheiten auf den Spielplan."],
+    ["Garnisonsmarker auslegen", "Garnison auf das Heimatgebiet (auf dem Garnisonsmarker aufgedruckt) legen."],
+    ["Machtmarker nehmen", "Alle Machtmarker aller Häuser als Vorrat bereitlegen. Dann 5 Machtmarker seines Hauses vor sich ablegen. Jetzt kann das Spiel beginnen."]
+  ];
+  return steps.map((step, i) => {
+    const num = i + 1;
+    const specific = num === 4 || num === 6;
+    return `
+      <li class="setup-step${specific ? " player-specific" : ""}">
+        <span class="step-num">${num}</span><strong>${step[0]}</strong>
+        <div class="setup-note">${step[1]}</div>
+      </li>`;
+  }).join("");
+}
+
+function setupScreenHtml() {
+  const info = SETUP_INFO[state.players];
+  return `
+    <div class="deck-section">
+      <h3>Spieleranzahl wählen</h3>
+      <div class="player-picker">
+        ${[3, 4, 5, 6].map(n => `<button class="${state.players === n ? "active" : ""}" onclick="setPlayers(${n})">${n}</button>`).join("")}
+      </div>
+      <p class="setup-note"><strong>Häuser:</strong> ${info.households}<br>
+      <strong>Königshof-Ersatzleiste:</strong> ${info.throne}</p>
+    </div>
+    <ul class="setup-list">${setupStepsHtml()}</ul>
+    <p class="setup-note">${info.note}<br>Positionen 1 auf den Einflussleisten übernehmen das Herrschaftssymbol (Eiserner Thron, Valyrischer Stahlklinge bzw. Botenrabe).</p>
+    <button class="start-btn" onclick="startGame()">Spiel starten</button>
+  `;
+}
+
+function setPlayers(n) {
+  state.players = n;
+  render();
+}
+
+function startGame() {
+  state.setupDone = true;
+  render();
 }
 
 // Gruppiert Karten eines Stapels anhand von Name + Text (zwingende Darstellung:
@@ -76,13 +163,33 @@ function applyWildlingAdvance() {
 }
 
 function render() {
-  document.getElementById("round-num").textContent = state.round;
-  document.getElementById("wildling-threat").textContent = state.wildlings;
+  const container = document.getElementById("app-content");
+  const prevBtn = document.getElementById("prev-btn");
+  const nextBtn = document.getElementById("next-btn");
+
+  if (!state.setupDone) {
+    document.getElementById("round-num").textContent = "–";
+    document.getElementById("wildling-threat").textContent = "–";
+    document.getElementById("phase-title").textContent = "Spielaufbau";
+    container.innerHTML = setupScreenHtml();
+    prevBtn.style.display = "none";
+    nextBtn.style.display = "none";
+    document.querySelector(".quick-tools").style.display = "none";
+    return;
+  }
+  prevBtn.style.display = "";
+  nextBtn.style.display = "";
 
   const current = STEPS[state.stepIndex];
   document.getElementById("phase-title").textContent = `${current.phase}: ${current.title}`;
-  const container = document.getElementById("app-content");
   const round1Skip = state.round === 1;
+
+  // Kampfrechner nur in der Aktionsphase verfügbar
+  const inAktionsphase = current.phase && current.phase.startsWith("3.");
+  document.querySelector(".quick-tools").style.display = inAktionsphase ? "" : "none";
+
+  document.getElementById("round-num").textContent = state.round;
+  document.getElementById("wildling-threat").textContent = state.wildlings;
 
   if (current.type === "westeros_draw") {
     if (round1Skip) {
@@ -101,7 +208,7 @@ function render() {
                     onclick="selectCard(${deck}, '${group.card.id}')">
               ${group.count > 1 ? `<span class="count-badge">×${group.count}</span>` : ''}
               ${getCardVisual(group.card)}
-              <span>${group.card.name}${group.card.wildling ? ' 🐺'.repeat(group.card.wildling) : ''}</span>
+              <span>${group.card.name}${group.card.wildling ? ' ' + WILDLING_ICON.repeat(group.card.wildling) : ''}</span>
             </button>
           `).join("")}
         </div>
@@ -154,6 +261,7 @@ function selectCard(deck, cardId) {
 }
 
 function nextStep() {
+  if (!state.setupDone) return;
   const current = STEPS[state.stepIndex];
   // Runde 1: Westeros-Phase komplett überspringen, direkt zur Planungsphase
   if (current.type === "westeros_draw" && state.round === 1) {
@@ -184,6 +292,7 @@ function nextStep() {
 }
 
 function prevStep() {
+  if (!state.setupDone) return;
   if (state.stepIndex === 0) return;
   const current = STEPS[state.stepIndex];
   if (current.type === "info" && state.stepIndex === 3 && state.round === 1) {
@@ -205,21 +314,35 @@ function prevStep() {
 // Wildling-Logik
 function openWildlingModal() {
   document.getElementById("modal-wildling-str").textContent = state.wildlings;
+  clearWildlingSelection();
   document.getElementById("wildling-modal").classList.remove("hidden");
 }
 
-function renderWildlingResult() {
-  const id = document.getElementById("wildling-card-select").value;
-  const box = document.getElementById("wildling-outcome-box");
-  if (!id) {
-    box.classList.add("hidden");
-    return;
-  }
+function clearWildlingSelection() {
+  document.querySelectorAll("#wildling-card-grid .card-btn").forEach(b => b.classList.remove("selected"));
+  document.getElementById("wildling-outcome-box").classList.add("hidden");
+  document.getElementById("wildling-card-preview").innerHTML = "";
+}
+
+// Teilt den Wildling-Siegtexte in "Niedrigstes Gebot" und "Alle anderen" auf
+function splitWildlingWinText(text) {
+  const m = text.match(/^Niedrigstes Gebot:\s*([\s\S]*?)\nAlle Anderen:\s*([\s\S]*)$/);
+  if (m) return { low: m[1].trim(), others: m[2].trim() };
+  return { low: text, others: "" };
+}
+
+function selectWildlingCard(id) {
   const card = WILDLING_CARDS.find(c => c.id === id);
+  if (!card) return;
+  document.querySelectorAll("#wildling-card-grid .card-btn").forEach(b => b.classList.remove("selected"));
+  const btn = document.getElementById(`wcard-${id}`);
+  if (btn) btn.classList.add("selected");
   document.getElementById("wildling-card-preview").innerHTML = getCardVisual(card, true);
-  document.getElementById("wildling-win-text").textContent = card.wildlingWin;
+  const parts = splitWildlingWinText(card.wildlingWin);
+  document.getElementById("wildling-low-text").textContent = parts.low;
+  document.getElementById("wildling-others-text").textContent = parts.others || "—";
   document.getElementById("watch-win-text").textContent = card.watchWin;
-  box.classList.remove("hidden");
+  document.getElementById("wildling-outcome-box").classList.remove("hidden");
 }
 
 function resolveWildlingTrack(outcome) {
@@ -232,8 +355,7 @@ function resolveWildlingTrack(outcome) {
   }
   // Advance ist nun durch den Angriff verbraucht – Undo-Schutz
   state.wildlingApplied = 0;
-  document.getElementById("wildling-card-select").value = "";
-  document.getElementById("wildling-outcome-box").classList.add("hidden");
+  clearWildlingSelection();
   closeModal("wildling-modal");
   render();
 }
