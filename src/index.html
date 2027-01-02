@@ -12,7 +12,7 @@
   <header>
     <div class="status-bar">
       <span>Runde: <strong id="round-num">1</strong> / 10</span>
-      <span class="wildling-badge" onclick="openWildlingModal()">🐺 Wildlinge: <strong id="wildling-threat">2</strong> / 12</span>
+      <span class="wildling-badge">🦣 Wildlinge: <strong id="wildling-threat">2</strong> / 12</span>
     </div>
     <h1 id="phase-title">1. Westeros-Phase</h1>
   </header>
@@ -21,7 +21,6 @@
 
   <div class="quick-tools">
     <button class="tool-btn" onclick="openCombatModal()">⚔️ Kampfrechner</button>
-    <button class="tool-btn" onclick="openWildlingModal()">🐺 Wildlingsangriff</button>
   </div>
 
   <footer>
@@ -33,20 +32,19 @@
   <div id="wildling-modal" class="modal hidden">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>🐺 Wildlingsangriff (Stärke: <span id="modal-wildling-str">2</span>)</h2>
+        <h2>🦣 Wildlingsangriff (Stärke: <span id="modal-wildling-str">2</span>)</h2>
         <button class="close-btn" onclick="closeModal('wildling-modal')">✕</button>
       </div>
       <p class="hint">1. Alle Spieler bieten geheim Machtmarker.<br>2. Gesamtsumme mit Stärke vergleichen & Karte wählen:</p>
       
-      <select id="wildling-card-select" onchange="renderWildlingResult()">
-        <option value="">-- Gezogene Wildlingskarte wählen --</option>
-      </select>
+      <div id="wildling-card-grid" class="card-grid wildling-grid"></div>
 
       <div id="wildling-outcome-box" class="hidden">
         <div id="wildling-card-preview"></div>
         <div class="outcome-card loss">
-          <strong>❌ Wildlinge siegen (Gebot &lt; Stärke)</strong>
-          <p id="wildling-win-text"></p>
+          <strong>❌ Wildlinge gewinnen (Gebot &lt; Stärke)</strong>
+          <p class="outcome-sub"><b>Niedrigstes Gebot:</b> <span id="wildling-low-text"></span></p>
+          <p class="outcome-sub"><b>Alle anderen:</b> <span id="wildling-others-text"></span></p>
           <button onclick="resolveWildlingTrack('loss')">Marker 2 Felder zurücksetzen</button>
         </div>
         <div class="outcome-card win">

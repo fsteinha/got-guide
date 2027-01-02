@@ -1,4 +1,4 @@
-const CACHE_NAME = "got-guide-v2";
+const CACHE_NAME = "got-guide-v3";
 const ASSETS = ["./", "./index.html", "./style.css", "./cards.js", "./app.js", "./manifest.json", "./icon-192.png"];
 
 self.addEventListener("install", e => {
