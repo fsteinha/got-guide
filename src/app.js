@@ -60,7 +60,7 @@ function render() {
             <button class="card-btn ${state.drawnCards[deck]?.id === card.id ? 'selected' : ''}" 
                     onclick="selectCard(${deck}, '${card.id}')">
               ${getCardVisual(card)}
-              <span>${card.name} ${card.wildling ? '🐺' : ''}</span>
+              <span>${card.name} ${card.wildling ? '🐺'.repeat(card.wildling) : ''}</span>
             </button>
           `).join("")}
         </div>
@@ -78,7 +78,7 @@ function render() {
     html += [1, 2, 3].map(deck => {
       const c = state.drawnCards[deck];
       if (!c) return `<div class="effect-box">Stapel ${deck}: Keine Karte gewählt.</div>`;
-      const actionBtn = c.id === "wildlinge_greifen_an" ? `<br><button onclick="openWildlingModal()">Wildlingsangriff starten</button>` : "";
+      const actionBtn = c.triggersWildlingAttack ? `<br><button onclick="openWildlingModal()">Wildlingsangriff starten</button>` : "";
       return `<div class="effect-box"><strong>Stapel ${deck} – ${c.name}:</strong><p>${c.text}</p>${actionBtn}</div>`;
     }).join("");
     container.innerHTML = html;
