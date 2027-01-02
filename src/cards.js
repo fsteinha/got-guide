@@ -80,62 +80,62 @@ const HOUSE_CARDS = {
 };
 // ========================================================================
 // WESTEROS-KARTEN (Stapel I/II/III – 10 Karten pro Stapel)
-// Hinweis: Kartennamen/-texte/Wildlingsymbole und Stapelung geben nur den
-// Repostand wieder – die exakten Inhalte stehen im Kartenmaterial der Anleitung.
-// Alle Karten sind PLATZHALTER – Texte und Wildlingsymbole nachträglich eintragen.
 // IDs entsprechen den Bilddateien in src/img/ (<stapel>_<position>_<name>.jpg).
+// Textlaut aus der Spielanleitung ("Die Westeroskarten im Detail"), leicht gekürzt.
+// Wildlingsymbole: noch 0 – Anzahl hängt vom Kartenmaterial/der Bilddatei ab,
+// bitte gezielt ergänzen, damit der Wildlingmarker korrekt vorgerückt wird.
 // ========================================================================
 const WESTEROS_DECKS = {
   1: [
-    { id: "s1_1_letzte_tage_1", name: "Die letzten Tage des Sommers", wildling: 0, text: "Nichts passiert." },
+    { id: "s1_1_letzte_tage_1", name: "Die letzten Tage des Sommers", wildling: 1, text: "Nichts passiert." },
     { id: "s1_2_winter_naht_1", name: "Der Winter naht", wildling: 0, text: "Diesen Stapel komplett mischen. Dann neue Karte ziehen und ausführen." },
-    { id: "s1_3_rekrutierung", name: "Rekrutierung", wildling: 0, text: "Neue Einheiten an Burgen und Festungen rekrutieren." },
-    { id: "s1_4_rekrutierung", name: "Rekrutierung", wildling: 0, text: "Neue Einheiten an Burgen und Festungen rekrutieren." },
-    { id: "s1_5_rekrutierung", name: "Rekrutierung", wildling: 0, text: "Neue Einheiten an Burgen und Festungen rekrutieren." },
-    { id: "s1_6_thron_klingen", name: "Ein Thron aus Schwertern", wildling: 0, text: "Der Spieler mit dem eisernen Thron wählt eine Option:\na) alle aktualisieren ihre Versorgung und passen ihre Armmen an\nb) alle rekutiren Einheiten\nc) nichts passiert" },
-    { id: "s1_7_thron_klingen", name: "Ein Thron aus Schwertern", wildling: 0, text: "Der Spieler mit dem eisernen Thron wählt eine Option:\na) alle aktualisieren ihre Versorgung und passen ihre Armmen an\nb) alle rekutiren Einheiten\nc) nichts passiert" },
-    { id: "s1_8_versorgung", name: "Versorgung", wildling: 0, text: "Versorgungsleiste aktualisieren. Armmen entsprechend anpassen." },
-    { id: "s1_9_versorgung", name: "Versorgung", wildling: 0, text: "Versorgungsleiste aktualisieren. Armmen entsprechend anpassen." },
-    { id: "s1_10_versorgung", name: "Versorgung", wildling: 0, text: "Versorgungsleiste aktualisieren. Armmen entsprechend anpassen." },
+    { id: "s1_3_rekrutierung", name: "Rekrutierung", wildling: 0, text: "In Zugreihenfolge rekrutieren die Spieler Einheiten in ihren Gebieten mit Burg oder Festung." },
+    { id: "s1_4_rekrutierung", name: "Rekrutierung", wildling: 0, text: "In Zugreihenfolge rekrutieren die Spieler Einheiten in ihren Gebieten mit Burg oder Festung." },
+    { id: "s1_5_rekrutierung", name: "Rekrutierung", wildling: 0, text: "In Zugreihenfolge rekrutieren die Spieler Einheiten in ihren Gebieten mit Burg oder Festung." },
+    { id: "s1_6_thron_klingen", name: "Ein Thron aus Schwertern", wildling: 1, text: "Der Spieler mit dem Eisernen Thron wählt eine Option:\na) die Spieler aktualisieren die Versorgungsleiste und passen ihre Armeen an (wie bei der Karte \"Versorgung\")\nb) alle Spieler rekrutieren Einheiten (wie bei der Karte \"Rekrutierung\")\nc) nichts passiert" },
+    { id: "s1_7_thron_klingen", name: "Ein Thron aus Schwertern", wildling: 1, text: "Der Spieler mit dem Eisernen Thron wählt eine Option:\na) die Spieler aktualisieren die Versorgungsleiste und passen ihre Armeen an (wie bei der Karte \"Versorgung\")\nb) alle Spieler rekrutieren Einheiten (wie bei der Karte \"Rekrutierung\")\nc) nichts passiert" },
+    { id: "s1_8_versorgung", name: "Versorgung", wildling: 0, text: "Die Spieler aktualisieren die Versorgungsleiste. Dann passen die Spieler in Zugreihenfolge ihre Armeen an die neuen Beschränkungen an." },
+    { id: "s1_9_versorgung", name: "Versorgung", wildling: 0, text: "Die Spieler aktualisieren die Versorgungsleiste. Dann passen die Spieler in Zugreihenfolge ihre Armeen an die neuen Beschränkungen an." },
+    { id: "s1_10_versorgung", name: "Versorgung", wildling: 0, text: "Die Spieler aktualisieren die Versorgungsleiste. Dann passen die Spieler in Zugreihenfolge ihre Armeen an die neuen Beschränkungen an." },
   ],
   2: [
-    { id: "s2_1_kampf_koenige", name: "Spiel der Throne", wildling: 0, text: "Um Positionen auf Einflussleisten bieten." },
-    { id: "s2_2_kampf_koenige", name: "Spiel der Throne", wildling: 0, text: "Um Positionen auf Einflussleisten bieten." },
-    { id: "s2_3_kampf_koenige", name: "Spiel der Throne", wildling: 0, text: "Um Positionen auf Einflussleisten bieten." },
-    { id: "s2_4_letzte_tage_2", name: "Die letzten Tage des Sommers", wildling: 0, text: "Nichts passiert." },
-    { id: "s2_5_machtspiel", name: "Machtspiel", wildling: 0, text: "Jeder Spieler erhält je einen Machtmarker pro Machsymbol in eigenen Gebieten und pro Hafen mit Schiff." },
-    { id: "s2_6_machtspiel", name: "Machtspiel", wildling: 0, text: "Jeder Spieler erhält je einen Machtmarker pro Machsymbol in eigenen Gebieten und pro Hafen mit Schiff." },
-    { id: "s2_7_machtspiel", name: "Machtspiel", wildling: 0, text: "Jeder Spieler erhält je einen Machtmarker pro Machsymbol in eigenen Gebieten und pro Hafen mit Schiff." },
-    { id: "s2_8_schwarze_schwingen", name: "Dunkle Schwingen, dunkle Worte", wildling: 0, text: "Der Spieler mit dem Botenraben wählt eine Option:\na) alle bieten um die Positonen auf den Einflussleisten\nb) jeder erhält einen Machtmarker in eigenen Gebieten und eigenen Häfen mit Schiff\nc) nichts passiert." },
-    { id: "s2_9_schwarze_schwingen", name: "Dunkle Schwingen, dunkle Worte", wildling: 0, text: "Der Spieler mit dem Botenraben wählt eine Option:\na) alle bieten um die Positonen auf den Einflussleisten\nb) jeder erhält einen Machtmarker in eigenen Gebieten und eigenen Häfen mit Schiff\nc) nichts passiert." },
+    { id: "s2_1_kampf_koenige", name: "Königsfehde", wildling: 0, text: "Alle Einflussmarker werden von den Einflussleisten genommen. Dann bieten die Spieler um die Positionen auf den Leisten (Thronfolge, dann Lehen, zuletzt Königshof)." },
+    { id: "s2_2_kampf_koenige", name: "Königsfehde", wildling: 0, text: "Alle Einflussmarker werden von den Einflussleisten genommen. Dann bieten die Spieler um die Positionen auf den Leisten (Thronfolge, dann Lehen, zuletzt Königshof)." },
+    { id: "s2_3_kampf_koenige", name: "Königsfehde", wildling: 0, text: "Alle Einflussmarker werden von den Einflussleisten genommen. Dann bieten die Spieler um die Positionen auf den Leisten (Thronfolge, dann Lehen, zuletzt Königshof)." },
+    { id: "s2_4_letzte_tage_2", name: "Die letzten Tage des Sommers", wildling: 1, text: "Nichts passiert." },
+    { id: "s2_5_machtspiel", name: "Spiel der Throne", wildling: 0, text: "Jeder Spieler erhält einen Machtmarker für jedes Machtsymbol in den Gebieten, die er kontrolliert, und einen Machtmarker für jeden eigenen Hafen, in dem mindestens ein Schiff steht (sofern im angrenzenden Seegebiet kein gegnerisches Schiff steht)." },
+    { id: "s2_6_machtspiel", name: "Spiel der Throne", wildling: 0, text: "Jeder Spieler erhält einen Machtmarker für jedes Machtsymbol in den Gebieten, die er kontrolliert, und einen Machtmarker für jeden eigenen Hafen, in dem mindestens ein Schiff steht (sofern im angrenzenden Seegebiet kein gegnerisches Schiff steht)." },
+    { id: "s2_7_machtspiel", name: "Spiel der Throne", wildling: 0, text: "Jeder Spieler erhält einen Machtmarker für jedes Machtsymbol in den Gebieten, die er kontrolliert, und einen Machtmarker für jeden eigenen Hafen, in dem mindestens ein Schiff steht (sofern im angrenzenden Seegebiet kein gegnerisches Schiff steht)." },
+    { id: "s2_8_schwarze_schwingen", name: "Dunkle Schwingen, dunkle Worte", wildling: 1, text: "Der Spieler mit dem Botenraben wählt eine Option:\na) alle Spieler bieten um die Positionen auf den Einflussleisten (wie bei der Karte \"Königsfehde\")\nb) jeder erhält Machtmarker für Machtsymbole in eigenen Gebieten und für Häfen mit Schiff (wie bei der Karte \"Spiel der Throne\")\nc) nichts passiert (wie bei der Karte \"Die letzten Tage des Sommers\")." },
+    { id: "s2_9_schwarze_schwingen", name: "Dunkle Schwingen, dunkle Worte", wildling: 1, text: "Der Spieler mit dem Botenraben wählt eine Option:\na) alle Spieler bieten um die Positionen auf den Einflussleisten (wie bei der Karte \"Königsfehde\")\nb) jeder erhält Machtmarker für Machtsymbole in eigenen Gebieten und für Häfen mit Schiff (wie bei der Karte \"Spiel der Throne\")\nc) nichts passiert (wie bei der Karte \"Die letzten Tage des Sommers\")." },
     { id: "s2_10_winter_naht_2", name: "Der Winter naht", wildling: 0, text: "Diesen Stapel komplett mischen. Dann neue Karte ziehen und ausführen." }
   ],
   3: [
-    { id: "s3_1_fest_kraehen", name: "Ein Fressen für die Krähen", wildling: 0, text: "In dieser Planungsphase können keine Machtzuwachsbefehle erteilt werden." },
-    { id: "s3_2_meer_stuerme", name: "Stürmische See", wildling: 0, text: "In dieser Planungsphase können keine Überfallbefehle erteilt werden." },
-    { id: "s3_3_netz_luegen", name: "Lügen und Intrigen", wildling: 0, text: "In dieser Planungsphase können keine Unterstützungssbefehle erteilt werden." },
-    { id: "s3_4_regen_herbst", name: "Herbstregen", wildling: 0, text: "In dieser Plannungsphase können keinen Marschbefehle mit Bonus + 1 erteilt werden." },
-    { id: "s3_5_sturm_schwerter", name: "Sturm der Schwerter", wildling: 0, text: "In dieser Planungsphase können keine Verteitungsbefehle erteilt werden." },
-    { id: "s3_6_wildlinge_greifen_an", name: "Wildlingangriff", wildling: 0, text: "Wildlinge greifen Westeros an.", triggersWildlingAttack: true },
-    { id: "s3_7_wildlinge_greifen_an", name: "Wildlingangriff", wildling: 0, text: "Wildlinge greifen Westeros an.", triggersWildlingAttack: true },
-    { id: "s3_8_dem_schwert_uebergeben", name: "Lasst die Schwerter sprechen", wildling: 0, text: "Der Spieler mit er valyrischen Stahlklinge wählt eine Option:\na) Verteitigungsbefehle können nicht erteilt werden\nb) Marschbefehle mit Bonus +1 können nicht erteilt werden\nc) keine Einschränkungen." },
-    { id: "s3_9_dem_schwert_uebergeben", name: "Lasst die Schwerter sprechen", wildling: 0, text: "Der Spieler mit er valyrischen Stahlklinge wählt eine Option:\na) Verteitigungsbefehle können nicht erteilt werden\nb) Marschbefehle mit Bonus +1 können nicht erteilt werden\nc) keine Einschränkungen." },
-    { id: "s3_10_wildlinge_greifen_an", name: "Wildlingangriff", wildling: 0, text: "Wildlinge greifen Westeros an.", triggersWildlingAttack: true }
+    { id: "s3_1_fest_kraehen", name: "Ein Fressen für die Krähen", wildling: 1, text: "In dieser Planungsphase können keine Machtzuwachsbefehle erteilt werden (auch keine Machtzuwachsspezialbefehle)." },
+    { id: "s3_2_meer_stuerme", name: "Stürmische See", wildling: 1, text: "In dieser Planungsphase können keine Überfallbefehle erteilt werden (auch keine Überfallspezialbefehle)." },
+    { id: "s3_3_netz_luegen", name: "Lügen und Intrigen", wildling: 1, text: "In dieser Planungsphase können keine Unterstützungsbefehle erteilt werden (auch keine Unterstützungsspezialbefehle)." },
+    { id: "s3_4_regen_herbst", name: "Herbstregen", wildling: 1, text: "In dieser Planungsphase können keine Marschbefehle mit Bonus +1 erteilt werden." },
+    { id: "s3_5_sturm_schwerter", name: "Sturm der Schwerter", wildling: 1, text: "In dieser Planungsphase können keine Verteidigungsbefehle erteilt werden (auch keine Verteidigungsspezialbefehle)." },
+    { id: "s3_6_wildlinge_greifen_an", name: "Wildlingangriff", wildling: 0, text: "Die Wildlinge greifen Westeros mit der Stärke an, die der Wildlingmarker anzeigt. Dann bieten alle Spieler Machtmarker, um die Nachtwache gegen die Wildlinge zu unterstützen.", triggersWildlingAttack: true },
+    { id: "s3_7_wildlinge_greifen_an", name: "Wildlingangriff", wildling: 0, text: "Die Wildlinge greifen Westeros mit der Stärke an, die der Wildlingmarker anzeigt. Dann bieten alle Spieler Machtmarker, um die Nachtwache gegen die Wildlinge zu unterstützen.", triggersWildlingAttack: true },
+    { id: "s3_8_dem_schwert_uebergeben", name: "Lasst die Schwerter sprechen", wildling: 0, text: "Der Spieler mit der Valyrischen Stahl-Klinge wählt eine Option für diese Planungsphase:\na) Verteidigungsbefehle können nicht erteilt werden (wie bei der Karte \"Sturm der Schwerter\")\nb) Marschbefehle mit Bonus +1 können nicht erteilt werden (wie bei der Karte \"Herbstregen\")\nc) nichts passiert (wie bei der Karte \"Die letzten Tage des Sommers\")." },
+    { id: "s3_9_dem_schwert_uebergeben", name: "Lasst die Schwerter sprechen", wildling: 0, text: "Der Spieler mit der Valyrischen Stahl-Klinge wählt eine Option für diese Planungsphase:\na) Verteidigungsbefehle können nicht erteilt werden (wie bei der Karte \"Sturm der Schwerter\")\nb) Marschbefehle mit Bonus +1 können nicht erteilt werden (wie bei der Karte \"Herbstregen\")\nc) nichts passiert (wie bei der Karte \"Die letzten Tage des Sommers\")." },
+    { id: "s3_10_wildlinge_greifen_an", name: "Wildlingangriff", wildling: 0, text: "Die Wildlinge greifen Westeros mit der Stärke an, die der Wildlingmarker anzeigt. Dann bieten alle Spieler Machtmarker, um die Nachtwache gegen die Wildlinge zu unterstützen.", triggersWildlingAttack: true }
   ]
 };
 
 // ========================================================================
 // WILDLINGSKARTEN (9 Karten)
 // IDs entsprechen den Bilddateien in src/img/ (w_*.jpg).
-// Texte, Sieg-Effekte und Belohnungen/Strafen sind PLATZHALTER.
+// Texte aus der Anleitung, leicht gekürzt (Sieg der Wildlinge / Sieg der Nachtwache).
 // ========================================================================
 const WILDLING_CARDS = [
   { id: "w_gestaltwandler", name: "Warg-Kundschafter", 
-    wildlingWin: "Niedrigstes Gebot: Alle eigenen Machmarker zurück in den Vorrat legen.\nAlle Anderen: 2 verfügbare Machtmarker (bzw. 1 oder 0, wenn nicht mehr verfügbar sind) zurück in den Vorrat legen.", 
-    watchWin: "Höchstes Gebot: Du erhälst die gebotenen Machmarker zurück." },
+    wildlingWin: "Niedrigstes Gebot: Alle eigenen Machtmarker zurück in den Vorrat legen.\nAlle Anderen: 2 verfügbare Machtmarker (bzw. 1 oder 0, wenn nicht mehr verfügbar sind) zurück in den Vorrat legen.", 
+    watchWin: "Höchstes Gebot: Du erhälst die gebotenen Machtmarker zurück." },
   { id: "w_horde_faellt_ein", name: "Horde naht", 
-    wildlingWin: "Niedrigstes Gebot: Zwei eigene Einheiten an einer Burg oder Festung vernichten. Wenn nicht vorhanden 2 belibige eigene Einheiten vernichten\nAlle Anderen: 1 beliebige eigene Einheit vernichten.", 
-    watchWin: "Höchstes Gebot: Du darfst (nach normalen Regeln) Einheiten in einem eigenen Gebiet mit Burg oder Festung rekutieren." },
+    wildlingWin: "Niedrigstes Gebot: Zwei eigene Einheiten an einer Burg oder Festung vernichten. Wenn nicht vorhanden 2 beliebige eigene Einheiten vernichten\nAlle Anderen: 1 beliebige eigene Einheit vernichten.", 
+    watchWin: "Höchstes Gebot: Du darfst (nach normalen Regeln) Einheiten in einem eigenen Gebiet mit Burg oder Festung rekrutieren." },
   { id: "w_koenig_jenseits_mauer", name: "König jenseits des Mauers", 
     wildlingWin: "Niedrigstes Gebot: Alle Einflussmarker auf die schlechteste Position verschieben.\nAlle Anderen: In Zugreihenfolge verschiebt jeder seine Einflussmarker auf der Lehen oder der Königshof-Leiste auf die schlechteste Position (er schon unten ist braucht nichts zu tun).", 
     watchWin: "Einen beliebigen eigenen Einflussmarkerauf die beste Position verschieben und das entsprechende Herrschaftssymbol an sich nehmen." },
@@ -146,10 +146,10 @@ const WILDLING_CARDS = [
     wildlingWin: "Niedrigstes Gebot: 3 beliebige eigene Einheiten vernichten.\nAlle Anderen: 2 beliebige eigene Einheit vernichten.", 
     watchWin: "Höchstes Gebot: Du darfst 1 beliebe Hauskarte aus dem eigenen Ablagestapel auf die Hand nehmen." },
   { id: "w_praeventivschlag", name: "Präventivschlag", 
-    wildlingWin: "Niedrigstes Gebot: Eine Option wählen:\nA. 2 beliebe eigene Einheiten vernichten.\nB. 2 Positionen auf der eigene besten Einflussleiste zurückgehen", 
+    wildlingWin: "Niedrigstes Gebot: Eine Option wählen:\nA. 2 beliebe eigene Einheiten vernichten.\nB. 2 Positionen auf der eigene beste Einflussleiste zurückgehen", 
     watchWin: "Höchstes Gebot: Die Wildlinge greifen sofort noch einmal mit Stärke 6 an. Du bietest dieses Mal nicht mit. Dieser zweite Angriff hat keine Auswirkungen auf Dich." },
   { id: "w_rasselhemds_raeuber", name: "Rasselhemds Rotte", 
-    wildlingWin: "Niedrigstes Gebot: Zwei der Positionen auf der Versorgungsleiste zurückgegehen (nicht unter 0).\nAlle Anderen: Eine Positionen auf der Versorgungsleiste zurückgehen (nicht unter 0).", 
+    wildlingWin: "Niedrigstes Gebot: Zwei der Positionen auf der Versorgungsleiste zurückgehen (nicht unter 0).\nAlle Anderen: Eine Positionen auf der Versorgungsleiste zurückgehen (nicht unter 0).", 
     watchWin: "Höchstes Gebot: Eine Positionen auf der Versorgungsleiste vorrücken (nicht über 6)."},
   { id: "w_sammlung_milchwasser", name: "Truppen am Milkwater", 
     wildlingWin: "Niedrigstes Gebot: Bei mehr als einer Hauskarte auf der Hand alle Hauskarten mit der größten Kampfstärke abwerfen.\nAlle Anderen: Bei mehr als einer Hauskarte auf der Hand eine beliebige Hauskarte abwerfen.", 
