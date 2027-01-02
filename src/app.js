@@ -8,6 +8,8 @@ let state = {
   players: 4            // Spieleranzahl (3-6)
 };
 
+const APP_VERSION = "1.0.0";
+
 const WILDLING_ICON = "🦣";
 
 const STEPS = [
@@ -163,6 +165,9 @@ function applyWildlingAdvance() {
 }
 
 function render() {
+  const av = document.getElementById("app-version");
+  if (av) av.textContent = `v${APP_VERSION}`;
+
   const container = document.getElementById("app-content");
   const prevBtn = document.getElementById("prev-btn");
   const nextBtn = document.getElementById("next-btn");

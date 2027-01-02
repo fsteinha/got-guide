@@ -84,3 +84,8 @@ main { display: flex; flex-direction: column; align-items: center; }
 main > * { width: 100%; max-width: 640px; margin: 0; flex-shrink: 0; }
 main > *:first-child { margin-top: auto; }
 main > *:last-child { margin-bottom: auto; }
+
+/* Versions-Badge in der Titelzeile */
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.title-row #phase-title { margin: 0; }
+.version-badge { font-size: 0.72rem; color: #8a8a8a; white-space: nowrap; }
